@@ -42,10 +42,10 @@
     "@chunkd/middleware": "^11.3.2",
     "@chunkd/source-file": "^11.2.2",
     "@developmentseed/geotiff": "workspace:^",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "geotiff": "^3.0.5",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "volta": {
     "extends": "../../package.json"
