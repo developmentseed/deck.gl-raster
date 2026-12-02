@@ -41,11 +41,11 @@
   },
   "devDependencies": {
     "@chunkd/source-file": "^11.2.2",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "jsdom": "^30.1.3",
     "proj4": "^2.22.0",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@cogeotiff/core": "^9.5.0",
