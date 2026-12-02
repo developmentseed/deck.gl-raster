@@ -6,9 +6,9 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
-        - 'biomejs/setup-biome@v2.7.1'
-        - 'pnpm/action-setup@v6.1.0'
-        - 'prefix-dev/setup-pixi@v0.11.2'
+        - 'biomejs/setup-biome@v2.8.0'
+        - 'pnpm/action-setup@v6.1.1'
+        - 'prefix-dev/setup-pixi@v0.11.3'
     '.github/workflows/conventional-commits.yml':
         - 'ytanikin/pr-conventional-commits@1.5.2'
     '.github/workflows/docs.yml':
@@ -17,12 +17,12 @@ workflows:
         - 'actions/deploy-pages@v5.0.1'
         - 'actions/setup-node@v7.1.0'
         - 'actions/upload-pages-artifact@v5.0.0'
-        - 'pnpm/action-setup@v6.1.0'
+        - 'pnpm/action-setup@v6.1.1'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
-        - 'pnpm/action-setup@v6.1.0'
-        - 'prefix-dev/setup-pixi@v0.11.2'
+        - 'pnpm/action-setup@v6.1.1'
+        - 'prefix-dev/setup-pixi@v0.11.3'
     '.github/workflows/verify-actions-lock.yml':
         - 'actions/checkout@v7.0.1'
 dependencies:
@@ -58,19 +58,19 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
-    'biomejs/setup-biome@v2.7.1':
-        ref: 'v2.7.1'
-        commit: 'sha1-4c91541eaada48f67d7dbd7833600ce162b68f51'
+    'biomejs/setup-biome@v2.8.0':
+        ref: 'v2.8.0'
+        commit: 'sha1-77af1e9ce0cc32955e83b0c3e30c28ae3b81cab7'
         owner_id: 140182603
         repo_id: 693772387
-    'pnpm/action-setup@v6.1.0':
-        ref: 'v6.1.0'
-        commit: 'sha1-ea17c68df8912ef543352723c149a84f56e3d413'
+    'pnpm/action-setup@v6.1.1':
+        ref: 'v6.1.1'
+        commit: 'sha1-73e46992e05b19abd31f2f3c20e0e7370d762115'
         owner_id: 21320719
         repo_id: 262289747
-    'prefix-dev/setup-pixi@v0.11.2':
-        ref: 'v0.11.2'
-        commit: 'sha1-ad1da6449d9e506fd127fd67ab2d054a769f6a94'
+    'prefix-dev/setup-pixi@v0.11.3':
+        ref: 'v0.11.3'
+        commit: 'sha1-9936258fee697aff89b3fed6ca1f80a382ef694e'
         owner_id: 111356225
         repo_id: 686703662
     'ytanikin/pr-conventional-commits@1.5.2':
