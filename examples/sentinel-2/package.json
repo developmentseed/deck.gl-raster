@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@chakra-ui/react": "^3.37.0",
+    "@chakra-ui/react": "^3.38.0",
     "@deck.gl/core": "^9.4.2",
     "@deck.gl/geo-layers": "^9.4.2",
     "@deck.gl/layers": "^9.4.2",

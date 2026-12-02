@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@chakra-ui/react": "^3.37.0",
+    "@chakra-ui/react": "^3.38.0",
     "@deck.gl/core": "^9.4.2",
     "@deck.gl/extensions": "^9.4.2",
     "@deck.gl/geo-layers": "^9.4.2",
@@ -26,7 +26,7 @@
     "@luma.gl/engine": "^9.4.2",
     "@luma.gl/shadertools": "^9.4.2",
     "deck.gl-raster-examples-shared": "workspace:*",
-    "proj4": "^2.22.0",
+    "proj4": "^2.23.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
