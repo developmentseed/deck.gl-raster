@@ -504,8 +504,8 @@ importers:
         specifier: ^9.4.2
         version: 9.4.2
       '@math.gl/core':
-        specifier: ^4.1.0
-        version: 4.1.0
+        specifier: ^5.0.4
+        version: 5.0.4(apache-arrow@21.2.0)
       '@math.gl/culling':
         specifier: ^4.1.0
         version: 4.1.0
@@ -1652,8 +1652,8 @@ importers:
         specifier: workspace:^
         version: link:../raster-reproject
       '@math.gl/core':
-        specifier: ^4.1.0
-        version: 4.1.0
+        specifier: ^5.0.4
+        version: 5.0.4(apache-arrow@21.2.0)
       '@math.gl/culling':
         specifier: ^4.1.0
         version: 4.1.0
@@ -3999,8 +3999,19 @@ packages:
   '@math.gl/core@4.1.0':
     resolution: {integrity: sha512-FrdHBCVG3QdrworwrUSzXIaK+/9OCRLscxI2OUy6sLOHyHgBMyfnEGs99/m3KNvs+95BsnQLWklVfpKfQzfwKA==}
 
+  '@math.gl/core@4.1.1':
+    resolution: {integrity: sha512-8n6D+qHxydIfwS9+4d6vib70KfzjBjbh5XtkCu/NTF1s4tAoMz+WNNbExpcLhT56NzQbvqvKb54ud3w2+oQ+mA==}
+
   '@math.gl/core@5.0.0-beta.8':
     resolution: {integrity: sha512-5aJzRyUe0kAoCHsenFHd4/Gkqe0TLMOexggi1oHp5chrIETN878LjSChE8NRVA3RGL3uK6GeW00fZfC8kSeDcQ==}
+
+  '@math.gl/core@5.0.4':
+    resolution: {integrity: sha512-QQvXLn/vT4IQb3JQp6BHrsCPy8faB5wwdwmhpnHhY6N3O+XBTikuJsFaplhL1k+D9Wm+eeGcQYaTY772tr9e2A==}
+    peerDependencies:
+      apache-arrow: '>=17.0.0'
+    peerDependenciesMeta:
+      apache-arrow:
+        optional: true
 
   '@math.gl/culling@4.1.0':
     resolution: {integrity: sha512-jFmjFEACnP9kVl8qhZxFNhCyd47qPfSVmSvvjR0/dIL6R9oD5zhR1ub2gN16eKDO/UM7JF9OHKU3EBIfeR7gtg==}
@@ -4031,8 +4042,14 @@ packages:
   '@math.gl/tasks@5.0.0-beta.8':
     resolution: {integrity: sha512-KNy9fVivBk2d0NThFl76UTN8clG+Xt+MxlrPTSs/8nEzU53qlg0l2Xay8OQUFhHmjAh6dn8mDomc3pIiOnmquA==}
 
+  '@math.gl/tasks@5.0.4':
+    resolution: {integrity: sha512-mpek1vOsPpjqaSQ9S/R2eI2rhBAzBb7o2T/HQU7VFlldsGsgnyioqyZCt7v7trHBhfMf7ntiBsjkRvmZbyVOhg==}
+
   '@math.gl/types@4.1.0':
     resolution: {integrity: sha512-clYZdHcmRvMzVK5fjeDkQlHUzXQSNdZ7s4xOqC3nJPgz4C/TZkUecTo9YS4PruZqtDda/ag4erndP0MIn40dGA==}
+
+  '@math.gl/types@4.1.1':
+    resolution: {integrity: sha512-0hmpCha+a5KX69U642L5NxNgw1CnetfvhzMiktIX4BJpM9unesbU8v2TWvEa9GMrhuMduHWw9JoPWvjyQ4T/dQ==}
 
   '@math.gl/web-mercator@4.1.0':
     resolution: {integrity: sha512-HZo3vO5GCMkXJThxRJ5/QYUYRr3XumfT8CzNNCwoJfinxy5NtKUd7dusNTXn7yJ40UoB8FMIwkVwNlqaiRZZAw==}
@@ -11754,7 +11771,7 @@ snapshots:
       '@luma.gl/core': 9.4.2
       '@luma.gl/engine': 9.4.2(@luma.gl/core@9.4.2)(@luma.gl/shadertools@9.4.2(@luma.gl/core@9.4.2))
       '@luma.gl/shadertools': 9.4.2(@luma.gl/core@9.4.2)
-      '@math.gl/core': 4.1.0
+      '@math.gl/core': 4.1.1
       '@math.gl/web-mercator': 4.1.0
       d3-hexbin: 0.2.2
 
@@ -13517,7 +13534,7 @@ snapshots:
       '@loaders.gl/math': 4.5.4(@loaders.gl/core@4.5.4)
       '@loaders.gl/tiles': 4.5.4(@loaders.gl/core@4.5.4)
       '@loaders.gl/zip': 4.5.4(@loaders.gl/core@4.5.4)
-      '@math.gl/core': 4.1.0
+      '@math.gl/core': 4.1.1
       '@math.gl/culling': 4.1.0
       '@math.gl/geospatial': 4.1.0
       '@probe.gl/log': 4.1.2
@@ -13598,7 +13615,7 @@ snapshots:
       '@loaders.gl/loader-utils': 4.4.5(@loaders.gl/core@4.5.4)
       '@loaders.gl/schema': 4.4.5
       '@loaders.gl/textures': 4.4.5(@loaders.gl/core@4.5.4)
-      '@math.gl/core': 4.1.0
+      '@math.gl/core': 4.1.1
       meshoptimizer: 1.3.0
 
   '@loaders.gl/gltf@4.5.4(@loaders.gl/core@4.5.4)(texture-compressor@1.0.2)':
@@ -13609,7 +13626,7 @@ snapshots:
       '@loaders.gl/loader-utils': 4.5.4(@loaders.gl/core@4.5.4)
       '@loaders.gl/schema': 4.5.4
       '@loaders.gl/textures': 4.5.4(@loaders.gl/core@4.5.4)(texture-compressor@1.0.2)
-      '@math.gl/core': 4.1.0
+      '@math.gl/core': 4.1.1
       meshoptimizer: 1.3.0
     transitivePeerDependencies:
       - texture-compressor
@@ -13645,7 +13662,7 @@ snapshots:
   '@loaders.gl/math@4.5.4(@loaders.gl/core@4.5.4)':
     dependencies:
       '@loaders.gl/core': 4.5.4
-      '@math.gl/core': 4.1.0
+      '@math.gl/core': 4.1.1
 
   '@loaders.gl/mvt@4.5.4(@loaders.gl/core@4.5.4)':
     dependencies:
@@ -13664,7 +13681,7 @@ snapshots:
     dependencies:
       '@loaders.gl/core': 4.5.4
       '@loaders.gl/schema': 4.4.5
-      '@math.gl/types': 4.1.0
+      '@math.gl/types': 4.1.1
       '@types/geojson': 7946.0.16
       apache-arrow: 21.2.0
 
@@ -13722,7 +13739,7 @@ snapshots:
       '@loaders.gl/core': 4.5.4
       '@loaders.gl/loader-utils': 4.5.4(@loaders.gl/core@4.5.4)
       '@loaders.gl/math': 4.5.4(@loaders.gl/core@4.5.4)
-      '@math.gl/core': 4.1.0
+      '@math.gl/core': 4.1.1
       '@math.gl/culling': 4.1.0
       '@math.gl/geospatial': 4.1.0
       '@math.gl/web-mercator': 4.1.0
@@ -13774,7 +13791,7 @@ snapshots:
     dependencies:
       '@luma.gl/core': 9.4.2
       '@luma.gl/shadertools': 9.4.2(@luma.gl/core@9.4.2)
-      '@math.gl/core': 4.1.0
+      '@math.gl/core': 4.1.1
       '@math.gl/types': 4.1.0
       '@probe.gl/log': 4.1.1
       '@probe.gl/stats': 4.1.1
@@ -13787,7 +13804,7 @@ snapshots:
       '@luma.gl/core': 9.4.2
       '@luma.gl/engine': 9.4.2(@luma.gl/core@9.4.2)(@luma.gl/shadertools@9.4.2(@luma.gl/core@9.4.2))
       '@luma.gl/shadertools': 9.4.2(@luma.gl/core@9.4.2)
-      '@math.gl/core': 4.1.0
+      '@math.gl/core': 4.1.1
 
   '@luma.gl/gpgpu@9.4.2(@luma.gl/core@9.4.2)(@luma.gl/engine@9.4.2(@luma.gl/core@9.4.2)(@luma.gl/shadertools@9.4.2(@luma.gl/core@9.4.2)))(@luma.gl/shadertools@9.4.2(@luma.gl/core@9.4.2))(@luma.gl/webgpu@9.4.2(@luma.gl/core@9.4.2)(@luma.gl/shadertools@9.4.2(@luma.gl/core@9.4.2)))':
     dependencies:
@@ -13795,7 +13812,7 @@ snapshots:
       '@luma.gl/engine': 9.4.2(@luma.gl/core@9.4.2)(@luma.gl/shadertools@9.4.2(@luma.gl/core@9.4.2))
       '@luma.gl/shadertools': 9.4.2(@luma.gl/core@9.4.2)
       '@luma.gl/webgpu': 9.4.2(@luma.gl/core@9.4.2)(@luma.gl/shadertools@9.4.2(@luma.gl/core@9.4.2))
-      '@math.gl/core': 4.1.0
+      '@math.gl/core': 4.1.1
       '@math.gl/types': 4.1.0
       '@probe.gl/log': 4.1.2
       '@probe.gl/stats': 4.1.2
@@ -13897,7 +13914,17 @@ snapshots:
     dependencies:
       '@math.gl/types': 4.1.0
 
+  '@math.gl/core@4.1.1':
+    dependencies:
+      '@math.gl/types': 4.1.1
+
   '@math.gl/core@5.0.0-beta.8': {}
+
+  '@math.gl/core@5.0.4(apache-arrow@21.2.0)':
+    dependencies:
+      '@math.gl/tasks': 5.0.4
+    optionalDependencies:
+      apache-arrow: 21.2.0
 
   '@math.gl/culling@4.1.0':
     dependencies:
@@ -13943,7 +13970,11 @@ snapshots:
 
   '@math.gl/tasks@5.0.0-beta.8': {}
 
+  '@math.gl/tasks@5.0.4': {}
+
   '@math.gl/types@4.1.0': {}
+
+  '@math.gl/types@4.1.1': {}
 
   '@math.gl/web-mercator@4.1.0':
     dependencies:
