@@ -44,8 +44,8 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "proj4": "^2.22.0",
-    "wkt-parser": "1.6.0"
+    "proj4": "^2.23.0",
+    "wkt-parser": "1.9.0"
   },
   "volta": {
     "extends": "../../package.json"
