@@ -43,7 +43,7 @@
     "@chunkd/source-file": "^11.2.2",
     "@types/node": "^26.6.11",
     "jsdom": "^31.0.1",
-    "proj4": "^2.22.0",
+    "proj4": "^2.23.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
@@ -54,7 +54,7 @@
     "@developmentseed/geotiff": "workspace:^",
     "@developmentseed/range-reader": "workspace:^",
     "@developmentseed/proj": "workspace:^",
-    "flatbush": "^4.6.2"
+    "flatbush": "^4.9.0"
   },
   "peerDependencies": {
     "@deck.gl/core": "^9.4.2",
