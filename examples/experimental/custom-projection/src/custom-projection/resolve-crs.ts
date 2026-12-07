@@ -2,7 +2,7 @@ import { projectionEngine } from "@math.gl/geospatial/projection";
 import type {
   CRSDescriptor,
   TypeScriptCRSInput,
-} from "@math.gl/geospatial/projection/core";
+} from "@math.gl/geospatial/projection-core";
 
 /** Descriptors, or their pending loads, keyed by CRS definition. */
 const resolved = new Map<string, CRSDescriptor | Promise<CRSDescriptor>>();

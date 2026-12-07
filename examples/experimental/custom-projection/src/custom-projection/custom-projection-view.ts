@@ -3,7 +3,7 @@ import { OrthographicView } from "@deck.gl/core";
 import type {
   CRSDescriptor,
   TypeScriptCRSInput,
-} from "@math.gl/geospatial/projection/core";
+} from "@math.gl/geospatial/projection-core";
 import { CustomProjectionController } from "./custom-projection-controller.js";
 import type { CustomProjectionViewportOptions } from "./custom-projection-viewport.js";
 import { CustomProjectionViewport } from "./custom-projection-viewport.js";

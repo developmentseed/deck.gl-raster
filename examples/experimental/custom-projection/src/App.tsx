@@ -26,7 +26,7 @@ import {
   loadingWidgetProps,
 } from "deck.gl-raster-examples-shared";
 import "@deck.gl/widgets/stylesheet.css";
-import type { CRSDescriptor } from "@math.gl/geospatial/projection/core";
+import type { CRSDescriptor } from "@math.gl/geospatial/projection-core";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { LngLat } from "./context-layers.js";
 import {
