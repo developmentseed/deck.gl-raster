@@ -4,7 +4,7 @@ import type {
   ProjectionFunction,
   RasterTilesetDescriptor,
 } from "@developmentseed/deck.gl-raster";
-import type { CRSConverter } from "@math.gl/geospatial/projection/core";
+import type { CRSConverter } from "@math.gl/geospatial/projection-core";
 
 /**
  * Largest distance, in common units, between a map position and its inverse

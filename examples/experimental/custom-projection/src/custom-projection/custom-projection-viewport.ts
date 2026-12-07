@@ -1,6 +1,6 @@
 import type { Viewport } from "@deck.gl/core";
 import { OrthographicViewport } from "@deck.gl/core";
-import type { CRSDescriptor } from "@math.gl/geospatial/projection/core";
+import type { CRSDescriptor } from "@math.gl/geospatial/projection-core";
 import { pixelsToWorld } from "@math.gl/web-mercator";
 
 type OrthographicViewportOptions = NonNullable<
