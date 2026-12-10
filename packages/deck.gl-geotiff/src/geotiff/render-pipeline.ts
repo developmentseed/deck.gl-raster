@@ -304,8 +304,21 @@ function photometricInterpretationToRGB({
   device: Device;
   photometric: Photometric;
 }): RasterModule | null {
+  // These conversions read every band, so they apply whatever the band count
+  switch (photometric) {
+    // Not sure why cogeotiff calls this "Separated", but it means CMYK
+    case Photometric.Separated:
+      return {
+        module: CMYKToRGB,
+      };
+    case Photometric.Cielab:
+      return {
+        module: cieLabToRGB,
+      };
+  }
+
   if (count === 3 || count === 4) {
-    // Always interpret 3-band or 4-band images as RGB/RGBA
+    // Interpret any other 3-band or 4-band image as RGB/RGBA
     return null;
   }
 
@@ -353,20 +366,11 @@ function photometricInterpretationToRGB({
       };
     }
 
-    // Not sure why cogeotiff calls this "Separated", but it means CMYK
-    case Photometric.Separated:
-      return {
-        module: CMYKToRGB,
-      };
     case Photometric.Ycbcr:
       // @developmentseed/geotiff currently uses canvas to parse JPEG-compressed
       // YCbCr images, which means the YCbCr->RGB conversion is already done by
       // the browser's image decoder
       return null;
-    case Photometric.Cielab:
-      return {
-        module: cieLabToRGB,
-      };
 
     default:
       throw new Error(`Unsupported PhotometricInterpretation ${photometric}`);

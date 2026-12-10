@@ -17,13 +17,15 @@ const shader = /* glsl */ `
  * A shader module that converts CMYK input (RGBA channels read as C, M, Y,
  * K) to RGB. For TIFFs with `PhotometricInterpretation = 5` (Separated /
  * CMYK).
+ *
+ * The fourth channel is K, not alpha, so the result is opaque.
  */
 export const CMYKToRGB = {
   name: "cmyk-to-rgb",
   inject: {
     "fs:#decl": shader,
     "fs:DECKGL_FILTER_COLOR": /* glsl */ `
-      color.rgb = cmykToRgb(color);
+      color = vec4(cmykToRgb(color), 1.0);
     `,
   },
 } as const satisfies ShaderModule;

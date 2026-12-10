@@ -1,3 +1,4 @@
+import { Photometric } from "@cogeotiff/core";
 import type { RasterModule } from "@developmentseed/deck.gl-raster";
 import type { CachedPrimaryImageTags, GeoTIFF } from "@developmentseed/geotiff";
 import { describe, expect, it } from "vitest";
@@ -34,6 +35,15 @@ function withExtraSamples(
   return Object.create(geotiff, {
     cachedPrimaryImageTags: {
       value: { ...geotiff.cachedPrimaryImageTags, extraSamples },
+    },
+  });
+}
+
+/** The same GeoTIFF, with its PhotometricInterpretation tag replaced. */
+function withPhotometric(geotiff: GeoTIFF, photometric: Photometric): GeoTIFF {
+  return Object.create(geotiff, {
+    cachedPrimaryImageTags: {
+      value: { ...geotiff.cachedPrimaryImageTags, photometric },
     },
   });
 }
@@ -91,6 +101,37 @@ describe("gray plus a second band that isn't alpha", async () => {
       "create-texture-unorm",
       "nodata",
       "black-is-zero",
+    ]);
+  });
+});
+
+describe("CMYK", async () => {
+  // geotiff-test-data has no CMYK file, so relabel a four-band one.
+  const geotiff = withPhotometric(
+    await loadGeoTIFF("cog_uint8_rgba", "rasterio"),
+    Photometric.Separated,
+  );
+
+  it("converts the four bands from CMYK to RGB", () => {
+    expect(moduleNames(_createRenderPipeline(geotiff))).toEqual([
+      "create-texture-unorm",
+      "cmyk-to-rgb",
+    ]);
+  });
+});
+
+describe("CIELab", async () => {
+  // geotiff-test-data has no CIELab file, so relabel a three-band one.
+  const geotiff = withPhotometric(
+    await loadGeoTIFF("cog_uint8_rgb_nodata", "rasterio"),
+    Photometric.Cielab,
+  );
+
+  it("converts the three bands from CIELab to RGB", () => {
+    expect(moduleNames(_createRenderPipeline(geotiff))).toEqual([
+      "create-texture-unorm",
+      "nodata",
+      "cielab-to-rgb",
     ]);
   });
 });
