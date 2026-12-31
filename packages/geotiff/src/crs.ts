@@ -62,6 +62,13 @@ const LINEAR_UNIT_METRE = 9001;
 const LINEAR_UNIT_FOOT = 9002;
 const LINEAR_UNIT_US_SURVEY_FOOT = 9003;
 
+// PROJJSON only allows "metre" as a linear unit string.
+const FOOT: ProjJsonUnit = {
+  type: "LinearUnit",
+  name: "foot",
+  conversion_factor: 0.3048,
+};
+
 const US_SURVEY_FOOT: ProjJsonUnit = {
   type: "LinearUnit",
   name: "US survey foot",
@@ -70,7 +77,7 @@ const US_SURVEY_FOOT: ProjJsonUnit = {
 
 const LINEAR_UNIT: Record<number, string | ProjJsonUnit> = {
   [LINEAR_UNIT_METRE]: "metre",
-  [LINEAR_UNIT_FOOT]: "foot",
+  [LINEAR_UNIT_FOOT]: FOOT,
   [LINEAR_UNIT_US_SURVEY_FOOT]: US_SURVEY_FOOT,
 };
 
@@ -278,6 +285,8 @@ function _buildConversion(gkd: GeoKeyDirectory): ProjJsonConversion {
     unit: "degree",
   });
 
+  // The false easting and northing are in the linear unit of the CRS.
+  const linearUnit = _linearUnit(gkd);
   const linear = (
     name: string,
     value: number | null,
@@ -285,7 +294,7 @@ function _buildConversion(gkd: GeoKeyDirectory): ProjJsonConversion {
   ): ProjJsonParameter => ({
     name,
     value: value ?? default_,
-    unit: "metre",
+    unit: linearUnit,
   });
 
   const scale = (
@@ -630,9 +639,12 @@ function _geographicCs(gkd: GeoKeyDirectory): ProjJsonCoordinateSystem {
   };
 }
 
+function _linearUnit(gkd: GeoKeyDirectory): string | ProjJsonUnit {
+  return LINEAR_UNIT[gkd.projLinearUnits ?? LINEAR_UNIT_METRE] ?? "metre";
+}
+
 function _projectedCs(gkd: GeoKeyDirectory): ProjJsonCoordinateSystem {
-  const unit: string | ProjJsonUnit =
-    LINEAR_UNIT[gkd.projLinearUnits ?? LINEAR_UNIT_METRE] ?? "metre";
+  const unit = _linearUnit(gkd);
   return {
     subtype: "Cartesian",
     axis: [

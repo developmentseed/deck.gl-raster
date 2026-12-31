@@ -188,6 +188,46 @@ describe("user-defined projection parameters", () => {
   });
 });
 
+describe("user-defined projected CRS in feet", () => {
+  // NAD83 / Kentucky Single Zone (ftUS), equivalent to EPSG:3089.
+  // https://github.com/developmentseed/deck.gl-raster/issues/896
+  const keys = new Map<TiffTagGeo, unknown>([
+    [TiffTagGeo.GTModelTypeGeoKey, 1],
+    [TiffTagGeo.GeodeticCitationGeoKey, "NAD83"],
+    [TiffTagGeo.EllipsoidSemiMajorAxisGeoKey, 6378137],
+    [TiffTagGeo.EllipsoidInvFlatteningGeoKey, 298.257222101],
+    [TiffTagGeo.ProjectedCRSGeoKey, 32767],
+    [TiffTagGeo.ProjMethodGeoKey, 8],
+    [TiffTagGeo.ProjStdParallel1GeoKey, 37.0833333333333],
+    [TiffTagGeo.ProjStdParallel2GeoKey, 38.6666666666667],
+    [TiffTagGeo.ProjFalseOriginLongGeoKey, -85.75],
+    [TiffTagGeo.ProjFalseOriginLatGeoKey, 36.3333333333333],
+    [TiffTagGeo.ProjFalseOriginEastingGeoKey, 4921250],
+    [TiffTagGeo.ProjFalseOriginNorthingGeoKey, 3280833.333],
+  ]);
+  const gkd = extractGeoKeyDirectory({
+    valueGeo: (key: TiffTagGeo) => keys.get(key),
+  } as any);
+
+  it.each([
+    { name: "US survey foot", projLinearUnits: 9003, metres: 1200 / 3937 },
+    { name: "foot", projLinearUnits: 9002, metres: 0.3048 },
+  ])(
+    "converts the false origin and the axes from $name",
+    ({ name, projLinearUnits, metres }) => {
+      const crs = crsFromGeoKeys({ ...gkd, projLinearUnits });
+      if (typeof crs !== "object") {
+        throw new Error("expected PROJJSON");
+      }
+      const proj = parseWkt(crs);
+      expect(proj.x0).toBeCloseTo(4921250 * metres, 3);
+      expect(proj.y0).toBeCloseTo(3280833.333 * metres, 3);
+      expect(proj.to_meter).toBeCloseTo(metres, 12);
+      expect(proj.units).toBe(name.toLowerCase());
+    },
+  );
+});
+
 /**
  * GeoKeys of the World Cylindrical Equal Area (ESRI:54034) COG from
  * https://github.com/developmentseed/deck.gl-raster/issues/649. GDAL writes
