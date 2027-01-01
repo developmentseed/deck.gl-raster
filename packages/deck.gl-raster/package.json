@@ -47,8 +47,8 @@
   "devDependencies": {
     "@luma.gl/core": "^9.4.0",
     "@luma.gl/shadertools": "^9.4.0",
-    "@types/node": "^26.6.11",
-    "jsdom": "^31.0.1",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
