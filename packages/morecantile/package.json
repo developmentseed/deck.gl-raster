@@ -40,7 +40,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "jsdom": "^31.0.1",
-    "json-schema-to-typescript": "^16.0.0",
+    "json-schema-to-typescript": "^17.0.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
